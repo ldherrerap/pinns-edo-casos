@@ -8,7 +8,9 @@ Cada caso es un notebook autocontenido que se abre en Google Colab con un clic y
 
 Una red neuronal $y_\theta(t)$ que aprende la solución de una ecuación diferencial minimizando una pérdida con dos partes:
 
-$$\mathcal{L}(\theta) = \underbrace{\frac{1}{N_d}\sum |y_\theta(t_i) - y_i|^2}_{\text{datos / condiciones iniciales}} \;+\; \lambda\,\underbrace{\frac{1}{N_f}\sum \big|\mathcal{N}[y_\theta](t_j)\big|^2}_{\text{residuo de la EDO}}$$
+```math
+\mathcal{L}(\theta) = \underbrace{\frac{1}{N_d}\sum_{i} \left( y_\theta(t_i) - y_i \right)^2}_{\text{datos y condiciones iniciales}} + \lambda \, \underbrace{\frac{1}{N_f}\sum_{j} \left( \mathcal{N}[y_\theta](t_j) \right)^2}_{\text{residuo de la EDO}}
+```
 
 Las derivadas del residuo se calculan con **diferenciación automática**, sin discretizar la ecuación.
 
